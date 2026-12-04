@@ -18,6 +18,7 @@ body { background: var(--bg); color: var(--tx); font: 16px/1.55 "Segoe UI", syst
 .pad .b:nth-child(2) { grid-column: 1; grid-row: 2; }
 .pad .b:nth-child(3) { grid-column: 2; grid-row: 2; }
 .pad .b:nth-child(4) { grid-column: 3; grid-row: 2; }
+.mini { right: max(12px, env(safe-area-inset-right)); top: 68px; border: 1px solid rgba(36,217,232,.55); border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.28); pointer-events: none; }
 .menu { left: 12px; top: 68px; display: grid; grid-template-columns: 1fr; gap: .45rem; max-width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 100px); overflow: auto; background: rgba(7,20,38,.94); padding: .65rem; border-radius: 14px; border: 1px solid rgba(36,217,232,.62); box-shadow: 0 14px 40px rgba(0,0,0,.3); backdrop-filter: blur(16px); }
 .room-link { display: flex; align-items: center; gap: .65rem; text-align: left; }
 .room-link img { width: 58px; height: 48px; flex: none; object-fit: contain; padding: 2px; border: 1px solid rgba(157,182,204,.25); border-radius: 8px; background: linear-gradient(145deg, #102b42, #071426); }
@@ -52,6 +53,7 @@ input[type=range] { width: 100%; accent-color: var(--cy); }
 .pano .info { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; background: rgba(7,20,38,.88); border: 1px solid var(--cy); border-radius: 12px; padding: .6rem .9rem; max-height: 32vh; overflow: auto; }
 @media (max-width: 700px) {
   body { font-size: 15px; }
+  .mini { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); right: 12px; width: 56px !important; height: 128px !important; opacity: .85; }
   .top { max-width: calc(100vw - 24px); padding: .55rem .7rem; }
   .top small { font-size: .76rem; }
   .tr { left: 12px; right: 12px; top: 82px; max-width: none; justify-content: flex-start; gap: .4rem; }

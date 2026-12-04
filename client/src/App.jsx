@@ -4,6 +4,8 @@ import Pano from "./Pano";
 import { RoomPanel, Nova } from "./Overlays";
 import { ROOMS } from "./data";
 import { getPortalApproach, PORTALS } from "./navigation";
+import Minimap from "./Minimap";
+import { startAudio, setMuted, chime } from "./audio";
 
 function useLocal(key, init) {
   const [v, setV] = useState(() => { try { return JSON.parse(localStorage.getItem(key)) ?? init; } catch { return init; } });
@@ -18,10 +20,11 @@ const KEYMAP = {
   ArrowLeft: "l", KeyQ: "sl",
   ArrowRight: "r", KeyD: "sr",
   KeyA: "sl",
+  ShiftLeft: "run", ShiftRight: "run",
 };
 
 export default function App() {
-  const input = useRef({ f: 0, b: 0, l: 0, r: 0, sl: 0, sr: 0, tp: null, paused: true });
+  const input = useRef({ f: 0, b: 0, l: 0, r: 0, sl: 0, sr: 0, run: 0, tp: null, pos: null, paused: true });
   const [started, setStarted] = useState(false);
   const [near, setNear] = useState(null);
   const [room, setRoom] = useState(null);
@@ -29,12 +32,14 @@ export default function App() {
   const [panel, setPanel] = useState(null); // "menu" | "nova"
   const [visited, setVisited] = useLocal("m46-visited", []);
   const [uploads, setUploads] = useState({}); // photos 360° ajoutées (session)
+  const [mute, setMute] = useState(false);
 
   input.current.paused = !started || room !== null || pano !== null;
 
   const openRoom = useCallback((i) => {
     setVisited((v) => (v.includes(i) ? v : [...v, i]));
     Object.keys(KEYMAP).forEach((c) => (input.current[KEYMAP[c]] = 0));
+    chime();
     setRoom(i);
   }, [setVisited]);
 
@@ -66,7 +71,8 @@ export default function App() {
 
   return (
     <>
-      <Gallery input={input} onNear={setNear} />
+      <Gallery input={input} onNear={setNear} visited={visited} onEnter={openRoom} />
+      {started && <Minimap input={input} visited={visited} near={near} />}
 
       <div className="hud top">Musée 2046
         <small>{done} / 8 salles explorées{done >= 3 ? " · Badge Explorateur du temps" : ""}</small>
@@ -74,6 +80,7 @@ export default function App() {
       <div className="hud tr">
         <button className="b" onClick={() => setPano(near ?? 0)}>Visite 360°</button>
         <button className="b" aria-expanded={panel === "menu"} onClick={() => setPanel(panel === "menu" ? null : "menu")}>Plan</button>
+        <button className="b" aria-pressed={mute} aria-label={mute ? "Activer le son" : "Couper le son"} onClick={() => { setMute(!mute); setMuted(!mute); }}>{mute ? "🔇" : "🔊"}</button>
         <button className="b" aria-expanded={panel === "nova"} onClick={() => setPanel(panel === "nova" ? null : "nova")}>NOVA</button>
       </div>
       {panel === "menu" && (
@@ -104,8 +111,8 @@ export default function App() {
         <div className="ov"><div className="pn">
           <h1 className="big">Musée 2046</h1>
           <p style={{ fontSize: "1.2rem" }}>Nous sommes en 2046. Le musée garde la mémoire des réussites de l’Humanité depuis 2006. Marchez dans la galerie, entrez dans une salle, interrogez NOVA, puis inventez la suite.</p>
-          <p className="note">Souris : glissez pour regarder. Clavier : Z Q S D ou flèches pour marcher, E pour entrer. Mobile : boutons et glisser. Le menu Plan emmène directement à chaque salle.</p>
-          <button className="b p" style={{ fontSize: "1.2rem" }} onClick={() => setStarted(true)}>Entrer dans le musée</button>
+          <p className="note">Souris : glissez pour regarder. Clavier : Z Q S D ou flèches pour marcher, Maj pour courir, E (ou un clic sur le portail) pour entrer. Le son est synthétisé : activez-le pour l’ambiance. Mobile : boutons et glisser. Le menu Plan emmène directement à chaque salle.</p>
+          <button className="b p" style={{ fontSize: "1.2rem" }} onClick={() => { startAudio(); setStarted(true); }}>Entrer dans le musée</button>
         </div></div>
       )}
     </>

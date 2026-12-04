@@ -12,6 +12,14 @@ Musée 3D interactif : galerie à parcourir, 8 salles, visite 360°, guide NOVA,
 | Blender | Modèles `.glb` (voir plus bas) |
 | Git / GitHub | Travail en équipe |
 
+## Réalisme de la visite
+- Déplacement avec inertie, balancement de la tête, bruit de pas, course (Maj).
+- Sol réfléchissant, lambris et plinthes lumineuses, colonnes, poutres, bancs (avec collisions), poussière en suspension.
+- Spots au plafond avec cône de lumière sur chaque vitrine, cartel explicatif sur chaque socle.
+- Portails avec chambranle ; une salle déjà visitée reste allumée plus fort et affiche ✓.
+- Plan du musée (minimap) avec votre position.
+- Ambiance sonore synthétisée (aucun fichier audio) avec bouton muet 🔊 ; carillon à l’entrée d’une salle.
+
 ## Installation
 
 Prérequis : Node.js 18+ et PostgreSQL.
@@ -37,7 +45,7 @@ npm run dev              # http://localhost:5173
 Sans serveur, le site fonctionne quand même : les idées sont gardées dans le navigateur.
 
 ## Contrôles
-Souris : glisser pour regarder. Clavier : Z Q S D (ou W A S D) et flèches pour marcher, E pour entrer dans une salle, Échap pour fermer. Mobile : boutons ▲▼◀▶. Le menu **Plan** téléporte devant chaque salle.
+Souris : glisser pour regarder, clic sur un portail ou une vitrine pour entrer. Clavier : Z Q S D (ou W A S D) et flèches pour marcher, Maj pour courir, E pour entrer dans une salle, Échap pour fermer. Mobile : boutons ▲▼◀▶. Le menu **Plan** téléporte devant chaque salle.
 
 ## Mettre de vraies photos
 - **Illustrations des salles** : `client/public/images/`. `data.js` associe un visuel à chaque salle; il apparaît dans un cadre 3D près du portail et dans le menu Plan. Les proportions d’origine sont conservées.
