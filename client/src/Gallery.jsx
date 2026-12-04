@@ -184,7 +184,7 @@ function Hall() {
       <Planet pos={[-4.6, 3.1, -54.5]} r={2.6} c1="#9fe8ff" c2="#0b3a7a" />
       <Planet pos={[0.6, 3.5, -54.5]} r={1.6} c1="#ffd08a" c2="#8a2f0a" />
       <Planet pos={[5, 2.9, -54.5]} r={2.2} c1="#d6b3ff" c2="#2a1a6a" />
-      <Text position={[0, 4.1, -3]} fontSize={0.52} color="#24D9E8" anchorX="center">MUSEUM 2046</Text>
+      <Text position={[0, 4.1, -3]} fontSize={0.52} color="#24D9E8" anchorX="center">Musée 2046</Text>
       <Text position={[0, 5.3, -55]} fontSize={0.7} color="#E7B95B" anchorX="center">Message aux générations futures</Text>
       {PORTALS.map((p) => <Portal key={p.i} p={p} />)}
       {DOMES.map((z) => <Dome key={z} z={z} />)}

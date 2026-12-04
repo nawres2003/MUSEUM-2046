@@ -2,17 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { ROOMS, INVENTIONS, DOMAINS, getTimelineMilestone } from "./data";
 import { getIdeas, postIdea } from "./api";
 
-// Fiche d'invention. Photo réelle si disponible, sinon illustration de la salle.
 function Card({ inv }) {
-  const room = ROOMS[inv.room];
-  const [img, setImg] = useState(`/images/inv-${inv.id}.png`);
+  const [img, setImg] = useState(inv.image);
   return (
     <details className="card">
       <summary>
         <span className={"tag" + (inv.status === "Réel" ? " real" : "")}>{inv.status}</span>
         {inv.name} <small>({inv.year})</small>
       </summary>
-      {img && <img className="ph" src={img} alt={`Illustration de l’exposition : ${inv.name}`} loading="lazy" onError={() => setImg(img === room.image ? null : room.image)} />}
+      {img && <img className="ph" src={img} alt={`Illustration de l’exposition : ${inv.name}`} loading="lazy" onError={() => setImg(null)} />}
       <p>{inv.text}</p>
       {inv.status !== "Réel" && <p><i>Contenu imaginé : ce n’est pas un fait historique.</i></p>}
     </details>
@@ -31,8 +29,8 @@ function Timeline() {
       <div className="timeline-progress" role="progressbar" aria-label="Progression dans la frise" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Math.round(progress)}>
         <span style={{ width: `${progress}%` }} />
       </div>
-      <figure className="timeline-feature" aria-live="polite">
-        <img src={`/images/${y}.png`} alt={`Illustration de l’année ${y}`} />
+      <figure className={`timeline-feature${milestone.image ? "" : " no-image"}`} aria-live="polite">
+        {milestone.image && <img src={milestone.image} alt={`Illustration de ${milestone.name}`} />}
         <figcaption>
           <span>{milestone.year} · {milestone.status}</span>
           <strong>{milestone.name}</strong>

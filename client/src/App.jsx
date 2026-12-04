@@ -68,7 +68,7 @@ export default function App() {
     <>
       <Gallery input={input} onNear={setNear} />
 
-      <div className="hud top">MUSEUM 2046
+      <div className="hud top">Musée 2046
         <small>{done} / 8 salles explorées{done >= 3 ? " · Badge Explorateur du temps" : ""}</small>
       </div>
       <div className="hud tr">
@@ -102,7 +102,7 @@ export default function App() {
 
       {!started && (
         <div className="ov"><div className="pn">
-          <h1 className="big">MUSEUM 2046</h1>
+          <h1 className="big">Musée 2046</h1>
           <p style={{ fontSize: "1.2rem" }}>Nous sommes en 2046. Le musée garde la mémoire des réussites de l’Humanité depuis 2006. Marchez dans la galerie, entrez dans une salle, interrogez NOVA, puis inventez la suite.</p>
           <p className="note">Souris : glissez pour regarder. Clavier : Z Q S D ou flèches pour marcher, E pour entrer. Mobile : boutons et glisser. Le menu Plan emmène directement à chaque salle.</p>
           <button className="b p" style={{ fontSize: "1.2rem" }} onClick={() => setStarted(true)}>Entrer dans le musée</button>

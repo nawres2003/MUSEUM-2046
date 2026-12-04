@@ -28,7 +28,7 @@ function Sphere({ room, uploaded, onSource }) {
   useEffect(() => {
     let dead = false;
     const loader = new THREE.TextureLoader();
-    const urls = [uploaded, `/panos/room-${room}.jpg`].filter(Boolean);
+    const urls = [uploaded, ROOMS[room].pano].filter(Boolean);
     const apply = (t, source) => {
       if (dead) return;
       t.colorSpace = THREE.SRGBColorSpace;

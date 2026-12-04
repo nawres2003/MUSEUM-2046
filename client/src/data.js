@@ -1,15 +1,28 @@
 export const ROOMS = [
-  { id: 0, name: "La Galerie du Temps", short: "Temps", color: "#24D9E8", image: "/images/2006.png" },
-  { id: 1, name: "La Médecine du Futur", short: "Médecine", color: "#ff6b8b", image: "/images/2012.png" },
-  { id: 2, name: "La Planète Intelligente", short: "Planète", color: "#5be38b", image: "/images/2015.png" },
-  { id: 3, name: "IA et Robotique", short: "IA", color: "#b58bff", image: "/images/2022.png" },
-  { id: 4, name: "La Conquête de l’Espace", short: "Espace", color: "#E7B95B", image: "/images/2021.png" },
-  { id: 5, name: "Les Transports de Demain", short: "Transports", color: "#ff9b4a", image: "/images/2008.png" },
-  { id: 6, name: "L’Humanité et la Société", short: "Société", color: "#6bb8ff", image: "/images/2046.png" },
-  { id: 7, name: "Le Laboratoire des Inventions", short: "Laboratoire", color: "#ffffff", image: "/images/2040.png" },
+  { id: 0, name: "La Galerie du Temps", short: "Temps", color: "#24D9E8", image: "/images/museum-2046-visuel.jpg", pano: "/panos/room-0.jpg" },
+  { id: 1, name: "La Médecine du Futur", short: "Médecine", color: "#ff6b8b", image: "/images/inv-14.jpg", pano: "/panos/room-1.jpg" },
+  { id: 2, name: "La Planète Intelligente", short: "Planète", color: "#5be38b", image: "/images/inv-3.jpg", pano: "/panos/room-2.jpg" },
+  { id: 3, name: "IA et Robotique", short: "IA", color: "#b58bff", image: "/images/inv-15.jpg", pano: "/panos/room-3.jpg" },
+  { id: 4, name: "La Conquête de l’Espace", short: "Espace", color: "#E7B95B", image: "/images/inv-7.jpg", pano: "/panos/room-4.jpg" },
+  { id: 5, name: "Les Transports de Demain", short: "Transports", color: "#ff9b4a", image: "/images/inv-2.jpg", pano: "/panos/room-5.jpg" },
+  { id: 6, name: "L’Humanité et la Société", short: "Société", color: "#6bb8ff", image: "/images/museum-2046-visuel.jpg", pano: "/panos/room-6.jpg" },
+  { id: 7, name: "Le Laboratoire des Inventions", short: "Laboratoire", color: "#ffffff", image: "/images/museum-2046-visuel.jpg", pano: "/panos/room-7.jpg" },
 ];
 
 export const DOMAINS = ["Médecine", "Environnement", "IA", "Espace", "Transport", "Société"];
+
+const INVENTION_IMAGES = {
+  "CRISPR-Cas9": "/images/inv-10.jpg",
+  "Vaccins à ARN messager": "/images/inv-14.jpg",
+  "Accord de Paris sur le climat": "/images/inv-3.jpg",
+  "Quartiers à énergie positive": "/images/inv-4.jpg",
+  "AlphaGo bat Lee Sedol": "/images/inv-15.jpg",
+  "ChatGPT": "/images/inv-16.jpg",
+  "Ingenuity, premier vol sur Mars": "/images/inv-7.jpg",
+  "Colonie martienne pilote": "/images/inv-17.jpg",
+  "Tesla Roadster": "/images/inv-2.jpg",
+  "Réseau de transport autonome partagé": "/images/inv-12.jpg",
+};
 
 // [nom, année, salle, statut, texte]
 const RAW = [
@@ -33,7 +46,9 @@ const RAW = [
   ["Interprète des langues des signes", 2042, 6, "Fictif", "Lunettes imaginées qui traduisent en temps réel entre langue des signes et parole."],
 ];
 
-export const INVENTIONS = RAW.map(([name, year, room, status, text], id) => ({ id, name, year, room, status, text }));
+export const INVENTIONS = RAW.map(([name, year, room, status, text], id) => ({
+  id, name, year, room, status, text, image: INVENTION_IMAGES[name] ?? null,
+}));
 
 export function getTimelineMilestone(year) {
   return INVENTIONS.reduce((closest, invention) => {
